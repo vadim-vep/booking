@@ -1,0 +1,7 @@
+{"Time":"2025-10-14T11:41:13.314457+02:00","Action":"start"}
+{"Time":"2025-10-14T11:41:13.555699+02:00","Action":"run","Test":"TestRoutes"}
+{"Time":"2025-10-14T11:41:13.555725+02:00","Action":"output","Test":"TestRoutes","Output":"=== RUN   TestRoutes\n"}
+{"Time":"2025-10-14T11:41:13.555747+02:00","Action":"output","Test":"TestRoutes","Output":"--- PASS: TestRoutes (0.00s)\n"}
+{"Time":"2025-10-14T11:41:13.555748+02:00","Action":"pass","Test":"TestRoutes","Elapsed":0}
+{"Time":"2025-10-14T11:41:13.555769+02:00","Action":"output","Output":"PASS\n"}
+{"Time":"2025-10-14T11:41:13.555997+02:00","Action":"pass","Elapsed":0.242}
