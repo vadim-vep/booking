@@ -1,6 +1,9 @@
 package models
 
-import "time"
+import (
+	"html/template"
+	"time"
+)
 
 // Users is a users model
 type User struct {
@@ -43,6 +46,7 @@ type Reservation struct {
 	CreatedAt time.Time
 	UpdatedAt time.Time
 	Room      Room
+	Processed int
 }
 
 // RoomRestriction is a room restrictions model
@@ -58,4 +62,13 @@ type RoomRestriction struct {
 	Restriction   Restriction
 	ReservationID int
 	RestrictionID int
+}
+
+// MailData is a struct for sending emails
+type MailData struct {
+	To       string
+	From     string
+	Subject  string
+	Content  template.HTML
+	Template string
 }

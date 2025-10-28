@@ -23,6 +23,7 @@ func NewPostgresRepo(conn *sql.DB, a *config.AppConfig) repository.DatabaseRepo 
 		DB:  conn,
 	}
 }
+
 func NewTestingPostgresRepo(a *config.AppConfig) repository.DatabaseRepo {
 	return &testPostgresRepo{
 		App: a,

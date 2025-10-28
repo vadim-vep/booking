@@ -7,6 +7,7 @@ import (
 	"html/template"
 	"net/http"
 	"path/filepath"
+	"time"
 
 	"github.com/vadim-vep/booking/internal/config"
 	"github.com/vadim-vep/booking/internal/models"
@@ -14,9 +15,11 @@ import (
 	"github.com/justinas/nosurf"
 )
 
-var functions = template.FuncMap{}
-var app *config.AppConfig
+var functions = template.FuncMap{
+	"humanDate": HumanDate,
+}
 
+var app *config.AppConfig
 var pathToTemplates = "./templates"
 
 // NewRenderer sets the config for a template function
@@ -24,11 +27,19 @@ func NewRenderer(a *config.AppConfig) {
 	app = a
 }
 
+// HumanDate formats a time.Time to a human readable date
+func HumanDate(t time.Time) string {
+	return t.Format("2006-01-02")
+}
+
 func AddDefaultData(td *models.TemplateData, r *http.Request) *models.TemplateData {
 	td.CSRFToken = nosurf.Token(r)
 	td.Flash = app.Session.PopString(r.Context(), "flash")
 	td.Error = app.Session.PopString(r.Context(), "error")
 	td.Warning = app.Session.PopString(r.Context(), "warning")
+	if app.Session.Exists(r.Context(), "user_id") {
+		td.IsAuthenticated = 1
+	}
 	return td
 }
 
