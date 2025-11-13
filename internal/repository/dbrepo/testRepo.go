@@ -57,12 +57,50 @@ func (m *testPostgresRepo) Authenticate(email, testPassword string) (int, string
 
 func (m *testPostgresRepo) AllReservations() ([]models.Reservation, error) {
 	var reservations []models.Reservation
-
 	return reservations, nil
 }
 
 func (m *testPostgresRepo) AllNewReservations() ([]models.Reservation, error) {
 	var reservations []models.Reservation
-
 	return reservations, nil
+}
+
+func (m *testPostgresRepo) GetReservationByID(id int) (models.Reservation, error) {
+	var res models.Reservation
+	return res, nil
+}
+
+func (m *testPostgresRepo) UpdateReservation(u models.Reservation) error {
+	return nil
+}
+
+func (m *testPostgresRepo) DeleteReservation(id int) error {
+	return nil
+}
+
+func (m *testPostgresRepo) UpdateProcessedForReservation(id, processed int) error {
+	return nil
+}
+
+func (m *testPostgresRepo) AllRooms() ([]models.Room, error) {
+	var rooms []models.Room
+	return rooms, nil
+}
+
+// GetRestrictionsForRoomByDate returns a slice of all room restrictions for a given room ID and date range
+func (m *testPostgresRepo) GetRestrictionsForRoomByDate(roomID int, start, end time.Time) ([]models.RoomRestriction, error) {
+	var restrictions []models.RoomRestriction
+	return restrictions, nil
+}
+
+// InsertBlockForRoom inserts a block of time (restriction) for a given room ID
+func (m *testPostgresRepo) InsertBlockForRoom(id int, startDate time.Time) error {
+	return nil
+
+}
+
+// DeleteBlockByID deletes a block of time (restriction) for a given room ID
+func (m *testPostgresRepo) DeleteBlockByID(id int) error {
+	return nil
+
 }
