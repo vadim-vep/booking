@@ -104,6 +104,8 @@ func run() (*driver.DB, error) {
 	}
 	log.Println("Connected to DB")
 
+	fmt.Println("Creating template cache")
+
 	tc, err := render.CreateTemplateCache()
 	if err != nil {
 		log.Fatal("cannot create template cache", err)

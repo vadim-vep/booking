@@ -1,4 +1,4 @@
-2025/10/28 14:36:37 Connecting to DB
-2025/10/28 14:36:37 Connected to DB
+2025/12/08 11:19:41 Connecting to DB
+2025/12/08 11:19:41 Connected to DB
 Starting mail listener
 Server started on port: :8080
